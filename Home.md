@@ -20,6 +20,9 @@ You are welcome to use under the
     * [NFS Server](#nfs-server)
   * [Download Software](#download-software)
   * [Set Target Server Names](#set-target-server-names)
+  * [Database Configuration Settings](#database-configuration-settings)
+    * [XE Settings](#xe-settings)
+    * [19C Settings](#19c-settings)
   * [Provide Missing Files](#provide-missing-files)
     * [Set the Oracle Passwords](#set-the-oracle-passwords)
     * [Create Logging Directory](#create-logging-directory)
@@ -135,6 +138,36 @@ The Ansible playbook uses the inventoey group name to determine which version of
 the version of software to install. That is, put all hosts that will have Oracle
 19C EE software in the `V19C` group. (Don't forget the '__:__' at the end of the
 host name.
+
+## Database Configuration Settings
+
+The database configuration settings are found in the corresponding host variable file.
+
+### XE Settings
+
+To set the configuration for an XE database on `host1.example.com` (for example), copy
+the contents of `xe.yaocm.id.au.yml` into `host1.example.com.yml` as shown below:
+
+```bash
+cd ~/oracle-db-build/inventory/host_vars
+cp xe.yaocm.id.au.yml host1.example.com.yml
+```
+
+No changes are necessary in the current release.
+
+### 19C Settings
+
+To set the configuration for an XE database on `host1.example.com` (for example), copy
+the contents of `goldengate1.yaocm.id.au.yml` into `host1.example.com.yml` as shown below:
+
+```bash
+cd ~/oracle-db-build/inventory/host_vars
+cp goldengate1.yaocm.id.au.yml host1.example.com.yml
+```
+
+Edit `host1.example.com.yml` to make the necessary changes. The settings should be
+self-explanatory. If you want a more detailed description, review the template file,
+`~/oracle-db-build/templates/db_install.rsp.j2`.
 
 ## Provide Missing Files
 
